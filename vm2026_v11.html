@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang='no'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1.0'>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<title>VM 2026 - Kampprogram</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#f4f6f8;--bg2:#fff;--bg3:#eef0f3;--bg4:#e4e8ed;--nrk:#003d99;--tv2:#cc0000;--text:#1a1e2a;--muted:#6b7385;--border:#dde1e9;--border2:#c8cdd8;--norge:#c41e3a;--norge-bg:#fffbeb;--norge-border:#fde68a;--green:#16a34a;--red:#dc2626;--amber:#d97706;--shadow:0 1px 3px rgba(0,0,0,.08);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;font-size:15px;}
+.hero{background:var(--bg);padding:0;}
+.hero-inner{display:flex;align-items:center;}
+.hero-flag{display:inline-block;position:relative;width:180px;height:130px;background:#EF2B2D;flex-shrink:0;box-shadow:2px 0 12px rgba(0,0,0,.12);}
+.hero-flag::before{content:'';position:absolute;left:calc(6/22*100%);top:0;width:calc(4/22*100%);height:100%;background:#fff;}
+.hero-flag::after{content:'';position:absolute;left:0;top:calc(6/16*100%);width:100%;height:calc(4/16*100%);background:#fff;}
+.hfbv{position:absolute;left:calc(7/22*100%);top:0;width:calc(2/22*100%);height:100%;background:#003087;z-index:1;}
+.hfbh{position:absolute;left:0;top:calc(7/16*100%);width:100%;height:calc(2/16*100%);background:#003087;z-index:1;}
+.hero-text{padding:1rem 1.2rem;}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-size:1.9rem;font-weight:800;text-transform:uppercase;color:#1a1e2a;line-height:1.15;}
+.hero h1 span{color:#EF2B2D;}
+.hero p{color:#6b7385;font-size:12px;margin-top:4px;}
+.sync-bar{display:flex;align-items:center;gap:8px;padding:7px 1rem;background:var(--bg2);border-bottom:1px solid var(--border);border-top:1px solid var(--border);}
+.sdot{width:9px;height:9px;border-radius:50%;background:var(--muted);flex-shrink:0;}
+.sdot.ok{background:var(--green);animation:pulse 1.5s infinite;}
+.sdot.err{background:var(--red);}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+#stekst{font-size:12px;color:var(--muted);flex:1;}
+.sync-btn{margin-left:auto;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;background:var(--green);border:none;color:#fff;border-radius:8px;padding:8px 18px;cursor:pointer;}
+.sync-btn:disabled{background:#9ca3af;}
+.tabs{display:flex;background:var(--bg2);border-bottom:2px solid var(--border);position:sticky;top:0;z-index:20;box-shadow:var(--shadow);overflow-x:auto;}
+.tab{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;padding:12px 14px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-2px;background:none;border-top:none;border-left:none;border-right:none;white-space:nowrap;}
+.tab.active{color:var(--nrk);border-bottom-color:var(--nrk);}
+.stats-row{display:flex;gap:6px;padding:.6rem 1rem;background:var(--bg2);border-bottom:1px solid var(--border);}
+.stat{flex:1;text-align:center;background:var(--bg3);border-radius:8px;padding:6px 4px;border:1px solid var(--border);}
+.stat-num{font-family:'Barlow Condensed',sans-serif;font-size:1.4rem;font-weight:700;color:var(--nrk);display:block;}
+.stat-lbl{font-size:11px;color:var(--muted);text-transform:uppercase;}
+.controls{padding:.6rem 1rem .5rem;background:var(--bg2);border-bottom:1px solid var(--border);}
+.search-box{width:100%;background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:9px 13px;color:var(--text);font-size:16px;margin-bottom:8px;outline:none;}
+.filters{display:flex;gap:5px;flex-wrap:wrap;}
+.btn{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;padding:6px 13px;border-radius:20px;border:1px solid var(--border2);background:var(--bg2);color:var(--muted);cursor:pointer;}
+.btn.active{background:var(--bg4);color:var(--text);}
+.btn.bnrk.active{background:var(--nrk);color:#fff;border-color:var(--nrk);}
+.btn.btv2.active{background:var(--tv2);color:#fff;border-color:var(--tv2);}
+.btn.bnorge.active{background:var(--norge);color:#fff;border-color:var(--norge);}
+.btn.bslut.active{background:#6a35c0;color:#fff;border-color:#6a35c0;}
+.list{padding:0 1rem 2rem;}
+.day-block{margin-top:1rem;}
+.day-heading{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding-bottom:5px;border-bottom:2px solid var(--border);margin-bottom:4px;}
+.match-wrap{margin-bottom:3px;}
+.match-row{display:flex;align-items:center;gap:7px;padding:9px 10px;border-radius:8px;border:1px solid transparent;background:var(--bg2);cursor:pointer;user-select:none;}
+.match-wrap.open .match-row{border-radius:8px 8px 0 0;}
+.match-row:hover{background:var(--bg3);}
+[data-nm="1"] .match-row{background:#fef08a!important;border-color:#eab308!important;border-left:3px solid #ca8a04!important;}
+.tid{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--nrk);min-width:44px;}
+.gbadge{font-size:12px;color:var(--muted);background:var(--bg3);padding:3px 7px;border-radius:10px;border:1px solid var(--border);white-space:nowrap;flex-shrink:0;}
+.lagn{flex:1;font-size:15px;line-height:1.4;}
+.nnavn{font-weight:600;color:var(--norge);}
+.byn{font-size:11px;color:var(--muted);}
+.tv-badge{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;padding:3px 9px;border-radius:10px;min-width:44px;text-align:center;flex-shrink:0;}
+.tvnrk{background:var(--nrk);color:#fff;}
+.tvtv2{background:var(--tv2);color:#fff;}
+.tvtbd{background:var(--bg4);color:var(--muted);}
+.chevron{font-size:11px;color:var(--muted);flex-shrink:0;transition:transform .2s;}
+.match-wrap.open .chevron{transform:rotate(180deg);}
+.sbadge{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:12px;background:var(--bg3);border:1px solid var(--border2);padding:1px 6px;border-radius:5px;color:var(--nrk);margin-left:3px;}
+.sbadge.slive{background:#f0fdf4;border-color:#bbf7d0;color:var(--green);}
+.sbadge.snorge{background:#fffbeb;border-color:#fde68a;color:#92400e;}
+.lmin{font-size:10px;background:var(--green);color:#fff;padding:0 4px;border-radius:4px;margin-left:2px;font-family:'Barlow Condensed',sans-serif;font-weight:700;}
+.match-detail{display:none;background:var(--bg2);border:1px solid var(--border);border-top:none;border-radius:0 0 8px 8px;padding:10px 12px;}
+[data-nm="1"] .match-detail{background:#fef9c3!important;border-color:#eab308!important;}
+.match-wrap.open .match-detail{display:block;}
+.detail-score{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px;}
+.detail-team{font-size:13px;font-weight:600;flex:1;}
+.detail-team.home{text-align:right;}
+.detail-team.away{text-align:left;}
+.detail-team.norget{color:var(--norge);}
+.detail-scorebox{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:800;color:var(--nrk);background:var(--bg3);border-radius:8px;padding:5px 12px;border:1px solid var(--border);text-align:center;}
+.detail-scorebox.live{background:#f0fdf4;border-color:#bbf7d0;color:var(--green);}
+.live-badge{font-size:10px;background:var(--green);color:#fff;font-weight:700;padding:2px 6px;border-radius:8px;display:block;text-align:center;margin-top:2px;}
+.scorers{display:flex;gap:8px;margin-bottom:8px;font-size:11px;}
+.sc-home{flex:1;text-align:right;color:var(--muted);}
+.sc-away{flex:1;text-align:left;color:var(--muted);}
+.sc-mid{width:16px;}
+.detail-info{font-size:11px;color:var(--muted);text-align:center;margin-bottom:8px;}
+.detail-odds{margin-top:8px;padding-top:8px;border-top:1px solid var(--border);}
+.dop-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;}
+.dop{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;padding:4px 10px;border-radius:6px;}
+.doph{background:#e8f5e9;color:#1b5e20;border:1px solid #a5d6a7;}
+.dopd{background:#fff8e1;color:#5d3a00;border:1px solid #ffe082;}
+.dopa{background:#fce4ec;color:#880e4f;border:1px solid #f48fb1;}
+.dopn{background:var(--bg3);color:var(--text);border:1px solid var(--border);}
+.detail-bm{font-size:10px;color:var(--muted);margin-top:4px;}
+.gvelger-wrap{padding:.8rem 1rem .6rem;background:var(--bg2);border-bottom:1px solid var(--border);}
+.glabel{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:7px;}
+.gvelger{display:flex;gap:5px;flex-wrap:wrap;}
+.gbtn{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;padding:5px 13px;border-radius:6px;border:1px solid var(--border2);background:var(--bg2);color:var(--muted);cursor:pointer;}
+.gbtn.active{background:var(--nrk);color:#fff;border-color:var(--nrk);}
+.gpanel{padding:.8rem 1rem 2rem;}
+.ginnhold{display:flex;flex-direction:column;gap:1.2rem;}
+.odds-boks{background:#f0f4ff;border:1px solid #c8d4f5;border-radius:10px;padding:10px 12px;}
+.odds-hdr{display:flex;align-items:center;gap:7px;margin-bottom:9px;}
+.odds-logo{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;background:#1a2a5e;color:#fff;padding:2px 7px;border-radius:4px;}
+.odds-tittel{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);}
+.odds-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;}
+.odds-lag{background:#fff;border:1px solid #dde3f5;border-radius:7px;padding:6px 9px;display:flex;align-items:center;gap:5px;}
+.odds-lag.top{border-color:var(--nrk);}
+.odds-lnavn{font-size:12px;font-weight:500;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.odds-lnavn.norge-o{color:var(--norge);font-weight:700;}
+.odds-bar{flex:1;height:5px;background:#e8eaf0;border-radius:3px;overflow:hidden;}
+.odds-fill{height:100%;background:#1a2a5e;border-radius:3px;}
+.odds-pris{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:#1a2a5e;min-width:30px;text-align:right;}
+.gpil{font-size:11px;font-weight:700;}
+.gpil.opp{color:var(--red);}
+.gpil.ned{color:var(--green);}
+.odds-src{font-size:10px;color:var(--muted);margin-top:5px;}
+.odds-wait{font-size:12px;color:var(--muted);padding:6px 0;}
+.tabell-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.thead{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);background:var(--bg3);padding:7px 11px;border-bottom:2px solid var(--border);display:grid;grid-template-columns:22px 1fr 26px 26px 26px 26px 36px 30px;gap:3px;text-align:center;}
+.thn{text-align:left;}
+.trad{display:grid;grid-template-columns:22px 1fr 26px 26px 26px 26px 36px 30px;gap:3px;align-items:center;padding:8px 11px;border-bottom:1px solid var(--border);text-align:center;font-size:13px;}
+.trad:last-child{border-bottom:none;}
+.trad.videre{border-left:none;background:transparent;}
+.trad.videre.treer{border-left:none;background:transparent;}
+.trad.nrad{background:var(--bg2);}
+.trad.videre.nrad{background:var(--bg2);}
+.trad.videre .tnavn{background:#86efac;border-radius:6px;padding:2px 6px;}
+.trad.videre.treer .tnavn{background:#60a5fa;color:#fff;border-radius:6px;padding:2px 6px;}
+.trad.videre.nrad .tnavn{background:#86efac;border-radius:6px;padding:2px 6px;}
+.tpos{font-family:'Barlow Condensed',sans-serif;font-weight:700;color:var(--muted);font-size:14px;}
+.tnavn{text-align:left;font-size:13px;}
+.tnavn.nn{color:var(--norge);font-weight:600;}
+.tpkt{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;color:var(--nrk);}
+.tnum{color:var(--muted);font-size:12px;}
+.videre-note{font-size:11px;color:var(--muted);margin-top:5px;display:flex;align-items:center;gap:4px;}
+.vdot{display:inline-block;width:8px;height:8px;background:var(--green);border-radius:2px;}
+.rhdr{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);margin-bottom:7px;}
+.rkamp{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:9px 11px;margin-bottom:5px;}
+.rkamp.nkamp{border-left:3px solid #f59e0b;border-color:#fde68a;}
+.rtop{display:flex;align-items:center;gap:5px;margin-bottom:7px;}
+.rdato{font-size:11px;color:var(--muted);}
+.rkilde{font-size:10px;padding:1px 6px;border-radius:7px;font-weight:600;}
+.kauto{background:#f0fdf4;color:var(--green);border:1px solid #bbf7d0;}
+.kmanuell{background:#fef9e7;color:#b8860b;border:1px solid #fde68a;}
+.rtv{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;padding:2px 7px;border-radius:7px;margin-left:auto;}
+.rlagrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin-bottom:4px;}
+.rh{text-align:right;font-size:14px;font-weight:500;}
+.ra{text-align:left;font-size:14px;font-weight:500;}
+.rnlag{color:var(--norge);font-weight:700;}
+.rscore{font-family:'Barlow Condensed',sans-serif;font-size:21px;font-weight:800;color:var(--nrk);text-align:center;min-width:52px;background:var(--bg3);border-radius:7px;padding:4px 7px;border:1px solid var(--border);}
+.livebadge{font-size:10px;background:var(--green);color:#fff;font-weight:700;padding:1px 5px;border-radius:4px;display:block;text-align:center;margin-top:2px;}
+.sinps{display:flex;align-items:center;gap:4px;justify-content:center;}
+.sinp{width:36px;height:32px;background:var(--bg2);border:1.5px solid var(--border2);border-radius:6px;color:var(--text);font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;text-align:center;outline:none;}
+.lagrebtn{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;background:var(--nrk);color:#fff;border:none;border-radius:5px;padding:3px 9px;cursor:pointer;margin-top:5px;width:100%;}
+.slettbtn{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:600;text-transform:uppercase;background:transparent;color:var(--muted);border:1px solid var(--border2);border-radius:5px;padding:2px 7px;cursor:pointer;margin-top:3px;width:100%;}
+.kamp-odds{margin-top:5px;padding-top:5px;border-top:1px solid var(--border);}
+.ko-row{display:flex;gap:5px;flex-wrap:wrap;}
+.kop{font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;padding:3px 8px;border-radius:6px;}
+.koph{background:#e8f5e9;color:#1b5e20;border:1px solid #a5d6a7;}
+.kopd{background:#fff8e1;color:#5d3a00;border:1px solid #ffe082;}
+.kopa{background:#fce4ec;color:#880e4f;border:1px solid #f48fb1;}
+.kopn{background:var(--bg3);color:var(--text);border:1px solid var(--border);}
+.kobm{font-size:10px;color:var(--muted);margin-top:3px;}
+.ss-panel{padding:.8rem 1rem 2rem;}
+.ss-runde{margin-bottom:1.5rem;}
+.ss-runde-hdr{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;color:var(--muted);padding:6px 0;border-bottom:2px solid var(--border);margin-bottom:6px;}
+.vv-wrap{padding:.8rem 1rem 2rem;max-width:900px;overflow-x:auto;}
+.vv-list{display:flex;flex-direction:column;gap:3px;}
+.vv-table{width:100%;border-collapse:separate;border-spacing:0 3px;}
+.vv-th{font-family:'Barlow Condensed',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);text-align:left;padding:2px 8px 6px;white-space:nowrap;}
+.vv-tr{background:var(--bg2);}
+.vv-tr.vv-top td{border:1px solid var(--nrk);}
+.vv-tr.vv-norge td{border-color:var(--border);background:transparent;}
+.vv-tr.vv-norge td:first-child{border-left:3px solid var(--norge);}
+.vv-td{padding:7px 8px;font-size:13px;white-space:nowrap;}
+.vv-td:first-child{border-radius:8px 0 0 8px;border-left:1px solid var(--border);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.vv-td:last-child{border-radius:0 8px 8px 0;border-right:1px solid var(--border);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.vv-td:not(:first-child):not(:last-child){border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.vv-td-pos{color:var(--muted);font-family:'Barlow Condensed',sans-serif;font-weight:700;width:28px;}
+.vv-td-navn{font-weight:500;}
+.vv-td-p0{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;color:var(--muted);width:62px;}
+.vv-td-ts{width:95px;}
+.vv-td-pris{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:800;color:var(--nrk);width:62px;}
+.vv-td-pil{width:88px;}
+.vv-rad.vv-top{border-color:var(--nrk);background:#f0f4ff;}
+.vv-rad.vv-norge{border-color:var(--border);background:transparent;border-left:3px solid var(--norge);}
+.vv-pos{width:22px;flex-shrink:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;color:var(--muted);font-size:13px;text-align:center;}
+.vv-navn{flex:1;font-size:13px;font-weight:500;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.vv-nnavn{color:var(--norge);font-weight:700;}
+.vv-kilde{font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;white-space:nowrap;display:block;}
+.vv-kilde.nt{background:#e8f5e9;color:#1b5e20;border:1px solid #a5d6a7;}
+.vv-kilde.ss{background:#e3f2fd;color:#0d47a1;border:1px solid #90caf9;}
+.vv-kilde.pi{background:#f3f4f6;color:#374151;border:1px solid #d1d5db;}
+.vv-ts-val{font-size:10px;color:var(--muted);display:block;text-align:left;}
+.vv-pil{font-size:12px;font-weight:700;padding:2px 5px;border-radius:4px;white-space:nowrap;}
+.vv-pil.opp{color:#991b1b;background:#fee2e2;}
+.vv-pil.ned{color:#166534;background:#dcfce7;}
+.vv-pil.lik{color:var(--muted);font-weight:400;}
+.vv-meta{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.8;}
+.hidden{display:none!important;}
+
+@media(max-width:500px){
+  .vv-td-p0,.vv-th:nth-child(3){display:none;}
+  .vv-td-ts,.vv-th:nth-child(4){display:none;}
+  .hero h1{font-size:1.1rem;}
+  .tab{font-size:11px;padding:8px 8px;}
+}
+
+.lagn-h{flex:1;text-align:right;font-weight:600;font-size:14px;min-width:0;}
+.lagn-b{flex:1;text-align:left;font-weight:600;font-size:14px;min-width:0;}
+.res-tom{width:32px;text-align:center;color:var(--muted);font-size:12px;flex-shrink:0;}
+.res-live{width:56px;text-align:center;background:#fee2e2;color:#b91c1c;font-weight:800;font-size:14px;padding:2px 6px;border-radius:6px;flex-shrink:0;}
+.res-min{font-size:10px;font-weight:500;opacity:.8;}
+.res-ferdig{width:56px;text-align:center;background:#86efac;color:#14532d;font-weight:800;font-size:14px;padding:2px 6px;border-radius:6px;flex-shrink:0;}
+.tid-live{color:#ef4444!important;font-weight:800;}
+.byn{font-size:12px;color:var(--muted);flex-shrink:0;}
+.ferdig-badge{background:#dcfce7;color:#15803d;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;display:inline-block;}
+.live-badge{background:#fee2e2;color:#b91c1c;font-size:11px;font-weight:700;padding:2px 7px;border-radius:4px;animation:pulse 1s infinite;display:inline-block;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.ss-runde{margin-bottom:1.5rem;}
+.ss-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:.6rem;margin-top:.5rem;}
+.ss-kamp{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:.7rem 1rem;}
+.ss-kamp.live-kamp{border-color:#ef4444;}
+.ss-dato{font-size:11px;color:var(--muted);margin-bottom:.4rem;}
+.ss-lag{display:flex;align-items:center;gap:.4rem;}
+.ss-lnavn{flex:1;font-size:13px;font-weight:600;}
+.ss-lnavn.right{text-align:right;}
+.ss-score{font-size:16px;font-weight:800;color:var(--nrk);min-width:38px;text-align:center;}
+.ss-score.ss-live{color:#ef4444;}
+.ss-vs{font-size:12px;color:var(--muted);min-width:28px;text-align:center;}
+.ss-status{font-size:11px;margin-top:.3rem;text-align:center;}
+
+</style>
+</head>
+<body>
+<div class="hero"><div class="hero-inner">
+  <div class="hero-flag"><div class="hfbv"></div><div class="hfbh"></div></div>
+  <div class="hero-text"><h1>VM <span>2026</span> &mdash; Live Kampprogram og Odds Fotball VM 2026</h1></div>
+</div></div>
+<div class="sync-bar">
+  <div class="sdot" id="sdot"></div>
+  <span id="stekst">Henter data... <small style="color:#999">v2.1</small></span>
+  <button class="sync-btn" id="syncbtn">&#8635; Oppdater</button>
+</div>
+<div class="tabs">
+  <button class="tab active" data-fane="program">Kampprogram</button>
+  <button class="tab" data-fane="grupper">Grupper &amp; tabell</button>
+  <button class="tab" data-fane="sluttspill">Sluttspill</button>
+</div>
+<div id="fane-program">
+  <div class="stats-row">
+    <div class="stat"><span class="stat-num" id="vcnt">104</span><span class="stat-lbl">Vist</span></div>
+    <div class="stat"><span class="stat-num">72</span><span class="stat-lbl">Gruppe</span></div>
+    <div class="stat"><span class="stat-num">32</span><span class="stat-lbl">Sluttspill</span></div>
+    <div class="stat"><span class="stat-num">3</span><span class="stat-lbl">&#127475;&#127476;</span></div>
+  </div>
+  <div class="controls">
+    <input class="search-box" id="sok" type="text" placeholder="S&#248;k lag, by, gruppe...">
+    <div class="filters">
+      <button class="btn active" data-fil="alle">Alle</button>
+      <button class="btn bnrk" data-fil="nrk">NRK</button>
+      <button class="btn btv2" data-fil="tv2">TV 2</button>
+      <button class="btn bnorge" data-fil="norge">&#127475;&#127476; Norge</button>
+      <button class="btn" data-fil="gruppe">Gruppespill</button>
+      <button class="btn bslut" data-fil="sluttspill">Sluttspill</button>
+    </div>
+  </div>
+  <div class="list" id="klist"></div>
+</div>
+<div id="fane-grupper" style="display:none">
+  <div class="gvelger-wrap"><div class="glabel">Velg gruppe</div><div class="gvelger" id="gvelger"></div></div>
+  <div class="gpanel" id="ginnhold"></div>
+</div>
+<div id="fane-sluttspill" style="display:none"><div id="ss-innhold" class="ss-panel"></div></div>
+</div>
+</div>
+<script>
+var filAktiv='alle', aktG=null, aktivFane='program', espnT=null;
+
+
+// Country flags - JS unicode escapes (work in all browsers/encodings)
+var FLAGS = {
+ "Spania":"\uD83C\uDDEA\uD83C\uDDF8",
+ "Frankrike":"\uD83C\uDDEB\uD83C\uDDF7",
+ "England":"\uD83C\uDDEC\uD83C\uDDE7",
+ "Brasil":"\uD83C\uDDE7\uD83C\uDDF7",
+ "Argentina":"\uD83C\uDDE6\uD83C\uDDF7",
+ "Portugal":"\uD83C\uDDF5\uD83C\uDDF9",
+ "Tyskland":"\uD83C\uDDE9\uD83C\uDDEA",
+ "Nederland":"\uD83C\uDDF3\uD83C\uDDF1",
+ "Norge":"\uD83C\uDDF3\uD83C\uDDF4",
+ "USA":"\uD83C\uDDFA\uD83C\uDDF8",
+ "Belgia":"\uD83C\uDDE7\uD83C\uDDEA",
+ "Kroatia":"\uD83C\uDDED\uD83C\uDDF7",
+ "Uruguay":"\uD83C\uDDFA\uD83C\uDDFE",
+ "Marokko":"\uD83C\uDDF2\uD83C\uDDE6",
+ "Japan":"\uD83C\uDDEF\uD83C\uDDF5",
+ "Colombia":"\uD83C\uDDE8\uD83C\uDDF4",
+ "Mexico":"\uD83C\uDDF2\uD83C\uDDFD",
+ "Tyrkia":"\uD83C\uDDF9\uD83C\uDDF7",
+ "Senegal":"\uD83C\uDDF8\uD83C\uDDF3",
+ "Sverige":"\uD83C\uDDF8\uD83C\uDDEA",
+ "Ecuador":"\uD83C\uDDEA\uD83C\uDDE8",
+ "Sveits":"\uD83C\uDDE8\uD83C\uDDED",
+ "Skottland":"\uD83C\uDFF4\uDB40\uDC67\uDB40\uDC62\uDB40\uDC73\uDB40\uDC63\uDB40\uDC74\uDB40\uDC7F",
+ "\u00d8sterrike":"\uD83C\uDDE6\uD83C\uDDF9",
+ "Australia":"\uD83C\uDDE6\uD83C\uDDFA",
+ "Canada":"\uD83C\uDDE8\uD83C\uDDE6",
+ "Iran":"\uD83C\uDDEE\uD83C\uDDF7",
+ "S\u00f8r-Korea":"\uD83C\uDDF0\uD83C\uDDF7",
+ "Ghana":"\uD83C\uDDEC\uD83C\uDDED",
+ "Elfenbenskysten":"\uD83C\uDDE8\uD83C\uDDEE",
+ "Tsjekkia":"\uD83C\uDDE8\uD83C\uDDFF",
+ "Tunisia":"\uD83C\uDDF9\uD83C\uDDF3",
+ "Egypt":"\uD83C\uDDEA\uD83C\uDDEC",
+ "Algerie":"\uD83C\uDDE9\uD83C\uDDFF",
+ "Saudi-Arabia":"\uD83C\uDDF8\uD83C\uDDE6",
+ "Qatar":"\uD83C\uDDF6\uD83C\uDDE6",
+ "Usbekistan":"\uD83C\uDDFA\uD83C\uDDFF",
+ "DR Kongo":"\uD83C\uDDE8\uD83C\uDDE9",
+ "Panama":"\uD83C\uDDF5\uD83C\uDDE6",
+ "New Zealand":"\uD83C\uDDF3\uD83C\uDDFF",
+ "Kapp Verde":"\uD83C\uDDE8\uD83C\uDDFB",
+ "Jordan":"\uD83C\uDDEF\uD83C\uDDF4",
+ "Irak":"\uD83C\uDDEE\uD83C\uDDF6",
+ "Bosnia-H.":"\uD83C\uDDE7\uD83C\uDDE6",
+ "Cura\u00e7ao":"\uD83C\uDDE8\uD83C\uDDFC",
+ "Haiti":"\uD83C\uDDED\uD83C\uDDF9",
+ "S\u00f8r-Afrika":"\uD83C\uDDFF\uD83C\uDDE6"
+};
+
+
+var K = [
+ {d:"Tor 11. juni",t:"21:00",l:"Mexico \u2013 S\u00f8r-Afrika",g:"A",tv:"TV2",by:"Mexico City",n:false,f:"gruppe",h:"Mexico",b:"S\u00f8r-Afrika",eh:"Mexico",eb:"South Africa"},
+ {d:"Fre 12. juni",t:"04:00",l:"S\u00f8r-Korea \u2013 Tsjekkia",g:"A",tv:"NRK",by:"Guadalajara",n:false,f:"gruppe",h:"S\u00f8r-Korea",b:"Tsjekkia",eh:"South Korea",eb:"Czech Republic"},
+ {d:"Fre 12. juni",t:"21:00",l:"Canada \u2013 Bosnia-H.",g:"B",tv:"NRK",by:"Toronto",n:false,f:"gruppe",h:"Canada",b:"Bosnia-H.",eh:"Canada",eb:"Bosnia and Herzegovina"},
+ {d:"L\u00f8r 13. juni",t:"03:00",l:"USA \u2013 Paraguay",g:"D",tv:"TV2",by:"Los Angeles",n:false,f:"gruppe",h:"USA",b:"Paraguay",eh:"USA",eb:"Paraguay"},
+ {d:"L\u00f8r 13. juni",t:"21:00",l:"Qatar \u2013 Sveits",g:"B",tv:"NRK",by:"San Francisco",n:false,f:"gruppe",h:"Qatar",b:"Sveits",eh:"Qatar",eb:"Switzerland"},
+ {d:"S\u00f8n 14. juni",t:"00:00",l:"Brasil \u2013 Marokko",g:"C",tv:"TV2",by:"New York/NJ",n:false,f:"gruppe",h:"Brasil",b:"Marokko",eh:"Brazil",eb:"Morocco"},
+ {d:"S\u00f8n 14. juni",t:"03:00",l:"Haiti \u2013 Skottland",g:"C",tv:"TV2",by:"Boston",n:false,f:"gruppe",h:"Haiti",b:"Skottland",eh:"Haiti",eb:"Scotland"},
+ {d:"S\u00f8n 14. juni",t:"06:00",l:"Australia \u2013 Tyrkia",g:"D",tv:"TV2",by:"Vancouver",n:false,f:"gruppe",h:"Australia",b:"Tyrkia",eh:"Australia",eb:"Turkey"},
+ {d:"S\u00f8n 14. juni",t:"19:00",l:"Tyskland \u2013 Cura\u00e7ao",g:"E",tv:"NRK",by:"Houston",n:false,f:"gruppe",h:"Tyskland",b:"Cura\u00e7ao",eh:"Germany",eb:"Cura\u00e7ao"},
+ {d:"S\u00f8n 14. juni",t:"22:00",l:"Nederland \u2013 Japan",g:"E",tv:"TV2",by:"Dallas",n:false,f:"gruppe",h:"Nederland",b:"Japan",eh:"Netherlands",eb:"Japan"},
+ {d:"Man 15. juni",t:"01:00",l:"Elfenbenskysten \u2013 Ecuador",g:"F",tv:"TV2",by:"Philadelphia",n:false,f:"gruppe",h:"Elfenbenskysten",b:"Ecuador",eh:"Ivory Coast",eb:"Ecuador"},
+ {d:"Man 15. juni",t:"04:00",l:"Sverige \u2013 Tunisia",g:"F",tv:"TV2",by:"Monterrey",n:false,f:"gruppe",h:"Sverige",b:"Tunisia",eh:"Sweden",eb:"Tunisia"},
+ {d:"Man 15. juni",t:"18:00",l:"Spania \u2013 Kapp Verde",g:"H",tv:"TV2",by:"Atlanta",n:false,f:"gruppe",h:"Spania",b:"Kapp Verde",eh:"Spain",eb:"Cape Verde"},
+ {d:"Man 15. juni",t:"21:00",l:"Belgia \u2013 Egypt",g:"G",tv:"NRK",by:"Seattle",n:false,f:"gruppe",h:"Belgia",b:"Egypt",eh:"Belgium",eb:"Egypt"},
+ {d:"Tir 16. juni",t:"00:00",l:"Saudi-Arabia \u2013 Uruguay",g:"H",tv:"NRK",by:"Miami",n:false,f:"gruppe",h:"Saudi-Arabia",b:"Uruguay",eh:"Saudi Arabia",eb:"Uruguay"},
+ {d:"Tir 16. juni",t:"03:00",l:"Iran \u2013 New Zealand",g:"G",tv:"NRK",by:"Los Angeles",n:false,f:"gruppe",h:"Iran",b:"New Zealand",eh:"Iran",eb:"New Zealand"},
+ {d:"Tir 16. juni",t:"21:00",l:"Frankrike \u2013 Senegal",g:"I",tv:"TV2",by:"New York/NJ",n:false,f:"gruppe",h:"Frankrike",b:"Senegal",eh:"France",eb:"Senegal"},
+ {d:"Ons 17. juni",t:"00:00",l:"Irak \u2013 Norge",g:"I",tv:"TV2",by:"Boston",n:true,f:"gruppe",h:"Irak",b:"Norge",eh:"Iraq",eb:"Norway"},
+ {d:"Ons 17. juni",t:"03:00",l:"Argentina \u2013 Algerie",g:"J",tv:"NRK",by:"Kansas City",n:false,f:"gruppe",h:"Argentina",b:"Algerie",eh:"Argentina",eb:"Algeria"},
+ {d:"Ons 17. juni",t:"06:00",l:"\u00d8sterrike \u2013 Jordan",g:"J",tv:"NRK",by:"San Francisco",n:false,f:"gruppe",h:"\u00d8sterrike",b:"Jordan",eh:"Austria",eb:"Jordan"},
+ {d:"Ons 17. juni",t:"19:00",l:"Portugal \u2013 DR Kongo",g:"K",tv:"NRK",by:"Houston",n:false,f:"gruppe",h:"Portugal",b:"DR Kongo",eh:"Portugal",eb:"DR Congo"},
+ {d:"Ons 17. juni",t:"22:00",l:"England \u2013 Kroatia",g:"L",tv:"TV2",by:"Dallas",n:false,f:"gruppe",h:"England",b:"Kroatia",eh:"England",eb:"Croatia"},
+ {d:"Tor 18. juni",t:"01:00",l:"Ghana \u2013 Panama",g:"L",tv:"TV2",by:"Toronto",n:false,f:"gruppe",h:"Ghana",b:"Panama",eh:"Ghana",eb:"Panama"},
+ {d:"Tor 18. juni",t:"04:00",l:"Usbekistan \u2013 Colombia",g:"K",tv:"TV2",by:"Mexico City",n:false,f:"gruppe",h:"Usbekistan",b:"Colombia",eh:"Uzbekistan",eb:"Colombia"},
+ {d:"Tor 18. juni",t:"18:00",l:"Tsjekkia \u2013 S\u00f8r-Afrika",g:"A",tv:"NRK",by:"Atlanta",n:false,f:"gruppe",h:"Tsjekkia",b:"S\u00f8r-Afrika",eh:"Czech Republic",eb:"South Africa"},
+ {d:"Tor 18. juni",t:"21:00",l:"Sveits \u2013 Bosnia-H.",g:"B",tv:"TV2",by:"Los Angeles",n:false,f:"gruppe",h:"Sveits",b:"Bosnia-H.",eh:"Switzerland",eb:"Bosnia and Herzegovina"},
+ {d:"Fre 19. juni",t:"00:00",l:"Canada \u2013 Qatar",g:"B",tv:"TV2",by:"Vancouver",n:false,f:"gruppe",h:"Canada",b:"Qatar",eh:"Canada",eb:"Qatar"},
+ {d:"Fre 19. juni",t:"03:00",l:"Mexico \u2013 S\u00f8r-Korea",g:"A",tv:"TV2",by:"Guadalajara",n:false,f:"gruppe",h:"Mexico",b:"S\u00f8r-Korea",eh:"Mexico",eb:"South Korea"},
+ {d:"Fre 19. juni",t:"21:00",l:"USA \u2013 Australia",g:"D",tv:"NRK",by:"Seattle",n:false,f:"gruppe",h:"USA",b:"Australia",eh:"USA",eb:"Australia"},
+ {d:"L\u00f8r 20. juni",t:"00:00",l:"Skottland \u2013 Marokko",g:"C",tv:"NRK",by:"Boston",n:false,f:"gruppe",h:"Skottland",b:"Marokko",eh:"Scotland",eb:"Morocco"},
+ {d:"L\u00f8r 20. juni",t:"03:00",l:"Brasil \u2013 Haiti",g:"C",tv:"NRK",by:"Philadelphia",n:false,f:"gruppe",h:"Brasil",b:"Haiti",eh:"Brazil",eb:"Haiti"},
+ {d:"L\u00f8r 20. juni",t:"06:00",l:"Tyrkia \u2013 Paraguay",g:"D",tv:"NRK",by:"San Francisco",n:false,f:"gruppe",h:"Tyrkia",b:"Paraguay",eh:"Turkey",eb:"Paraguay"},
+ {d:"L\u00f8r 20. juni",t:"19:00",l:"Nederland \u2013 Sverige",g:"E",tv:"NRK",by:"Houston",n:false,f:"gruppe",h:"Nederland",b:"Sverige",eh:"Netherlands",eb:"Sweden"},
+ {d:"L\u00f8r 20. juni",t:"22:00",l:"Tyskland \u2013 Elfenbenskysten",g:"E",tv:"TV2",by:"Toronto",n:false,f:"gruppe",h:"Tyskland",b:"Elfenbenskysten",eh:"Germany",eb:"Ivory Coast"},
+ {d:"S\u00f8n 21. juni",t:"02:00",l:"Ecuador \u2013 Cura\u00e7ao",g:"F",tv:"TV2",by:"Kansas City",n:false,f:"gruppe",h:"Ecuador",b:"Cura\u00e7ao",eh:"Ecuador",eb:"Cura\u00e7ao"},
+ {d:"S\u00f8n 21. juni",t:"06:00",l:"Tunisia \u2013 Japan",g:"F",tv:"NRK",by:"Monterrey",n:false,f:"gruppe",h:"Tunisia",b:"Japan",eh:"Tunisia",eb:"Japan"},
+ {d:"S\u00f8n 21. juni",t:"18:00",l:"Spania \u2013 Saudi-Arabia",g:"H",tv:"NRK",by:"Atlanta",n:false,f:"gruppe",h:"Spania",b:"Saudi-Arabia",eh:"Spain",eb:"Saudi Arabia"},
+ {d:"S\u00f8n 21. juni",t:"21:00",l:"Belgia \u2013 Iran",g:"G",tv:"TV2",by:"Los Angeles",n:false,f:"gruppe",h:"Belgia",b:"Iran",eh:"Belgium",eb:"Iran"},
+ {d:"Man 22. juni",t:"00:00",l:"Uruguay \u2013 Kapp Verde",g:"H",tv:"TV2",by:"Miami",n:false,f:"gruppe",h:"Uruguay",b:"Kapp Verde",eh:"Uruguay",eb:"Cape Verde"},
+ {d:"Man 22. juni",t:"03:00",l:"New Zealand \u2013 Egypt",g:"G",tv:"TV2",by:"Vancouver",n:false,f:"gruppe",h:"New Zealand",b:"Egypt",eh:"New Zealand",eb:"Egypt"},
+ {d:"Man 22. juni",t:"19:00",l:"Argentina \u2013 \u00d8sterrike",g:"J",tv:"TV2",by:"Dallas",n:false,f:"gruppe",h:"Argentina",b:"\u00d8sterrike",eh:"Argentina",eb:"Austria"},
+ {d:"Man 22. juni",t:"23:00",l:"Frankrike \u2013 Irak",g:"I",tv:"NRK",by:"Philadelphia",n:false,f:"gruppe",h:"Frankrike",b:"Irak",eh:"France",eb:"Iraq"},
+ {d:"Tir 23. juni",t:"02:00",l:"Norge \u2013 Senegal",g:"I",tv:"NRK",by:"New York/NJ",n:true,f:"gruppe",h:"Norge",b:"Senegal",eh:"Norway",eb:"Senegal"},
+ {d:"Tir 23. juni",t:"05:00",l:"Jordan \u2013 Algerie",g:"J",tv:"TV2",by:"San Francisco",n:false,f:"gruppe",h:"Jordan",b:"Algerie",eh:"Jordan",eb:"Algeria"},
+ {d:"Tir 23. juni",t:"19:00",l:"Portugal \u2013 Usbekistan",g:"K",tv:"TV2",by:"Houston",n:false,f:"gruppe",h:"Portugal",b:"Usbekistan",eh:"Portugal",eb:"Uzbekistan"},
+ {d:"Tir 23. juni",t:"22:00",l:"England \u2013 Ghana",g:"L",tv:"NRK",by:"Boston",n:false,f:"gruppe",h:"England",b:"Ghana",eh:"England",eb:"Ghana"},
+ {d:"Ons 24. juni",t:"01:00",l:"Panama \u2013 Kroatia",g:"L",tv:"NRK",by:"Toronto",n:false,f:"gruppe",h:"Panama",b:"Kroatia",eh:"Panama",eb:"Croatia"},
+ {d:"Ons 24. juni",t:"04:00",l:"Colombia \u2013 DR Kongo",g:"K",tv:"TV2",by:"Guadalajara",n:false,f:"gruppe",h:"Colombia",b:"DR Kongo",eh:"Colombia",eb:"DR Congo"},
+ {d:"Ons 24. juni",t:"21:00",l:"Sveits \u2013 Canada",g:"B",tv:"NRK",by:"Vancouver",n:false,f:"gruppe",h:"Sveits",b:"Canada",eh:"Switzerland",eb:"Canada"},
+ {d:"Ons 24. juni",t:"21:00",l:"Bosnia-H. \u2013 Qatar",g:"B",tv:"NRK",by:"Seattle",n:false,f:"gruppe",h:"Bosnia-H.",b:"Qatar",eh:"Bosnia and Herzegovina",eb:"Qatar"},
+ {d:"Tor 25. juni",t:"00:00",l:"Skottland \u2013 Brasil",g:"C",tv:"NRK",by:"Miami",n:false,f:"gruppe",h:"Skottland",b:"Brasil",eh:"Scotland",eb:"Brazil"},
+ {d:"Tor 25. juni",t:"00:00",l:"Marokko \u2013 Haiti",g:"C",tv:"NRK",by:"Atlanta",n:false,f:"gruppe",h:"Marokko",b:"Haiti",eh:"Morocco",eb:"Haiti"},
+ {d:"Tor 25. juni",t:"03:00",l:"Mexico \u2013 Tsjekkia",g:"A",tv:"TV2",by:"Mexico City",n:false,f:"gruppe",h:"Mexico",b:"Tsjekkia",eh:"Mexico",eb:"Czech Republic"},
+ {d:"Tor 25. juni",t:"03:00",l:"S\u00f8r-Afrika \u2013 S\u00f8r-Korea",g:"A",tv:"TV2",by:"Monterrey",n:false,f:"gruppe",h:"S\u00f8r-Afrika",b:"S\u00f8r-Korea",eh:"South Africa",eb:"South Korea"},
+ {d:"Tor 25. juni",t:"22:00",l:"Cura\u00e7ao \u2013 Elfenbenskysten",g:"F",tv:"TV2",by:"Philadelphia",n:false,f:"gruppe",h:"Cura\u00e7ao",b:"Elfenbenskysten",eh:"Cura\u00e7ao",eb:"Ivory Coast"},
+ {d:"Tor 25. juni",t:"22:00",l:"Ecuador \u2013 Tyskland",g:"E",tv:"TV2",by:"New York/NJ",n:false,f:"gruppe",h:"Ecuador",b:"Tyskland",eh:"Ecuador",eb:"Germany"},
+ {d:"Fre 26. juni",t:"01:00",l:"Tunisia \u2013 Nederland",g:"F",tv:"TV2",by:"Kansas City",n:false,f:"gruppe",h:"Tunisia",b:"Nederland",eh:"Tunisia",eb:"Netherlands"},
+ {d:"Fre 26. juni",t:"01:00",l:"Japan \u2013 Sverige",g:"E",tv:"TV2",by:"Dallas",n:false,f:"gruppe",h:"Japan",b:"Sverige",eh:"Japan",eb:"Sweden"},
+ {d:"Fre 26. juni",t:"04:00",l:"Tyrkia \u2013 USA",g:"D",tv:"NRK",by:"Los Angeles",n:false,f:"gruppe",h:"Tyrkia",b:"USA",eh:"Turkey",eb:"USA"},
+ {d:"Fre 26. juni",t:"04:00",l:"Paraguay \u2013 Australia",g:"D",tv:"NRK",by:"San Francisco",n:false,f:"gruppe",h:"Paraguay",b:"Australia",eh:"Paraguay",eb:"Australia"},
+ {d:"Fre 26. juni",t:"21:00",l:"Norge \u2013 Frankrike",g:"I",tv:"NRK",by:"Boston",n:true,f:"gruppe",h:"Norge",b:"Frankrike",eh:"Norway",eb:"France"},
+ {d:"Fre 26. juni",t:"21:00",l:"Senegal \u2013 Irak",g:"I",tv:"NRK",by:"Toronto",n:false,f:"gruppe",h:"Senegal",b:"Irak",eh:"Senegal",eb:"Iraq"},
+ {d:"L\u00f8r 27. juni",t:"02:00",l:"Kapp Verde \u2013 Saudi-Arabia",g:"H",tv:"NRK",by:"Houston",n:false,f:"gruppe",h:"Kapp Verde",b:"Saudi-Arabia",eh:"Cape Verde",eb:"Saudi Arabia"},
+ {d:"L\u00f8r 27. juni",t:"02:00",l:"Uruguay \u2013 Spania",g:"H",tv:"NRK",by:"Guadalajara",n:false,f:"gruppe",h:"Uruguay",b:"Spania",eh:"Uruguay",eb:"Spain"},
+ {d:"L\u00f8r 27. juni",t:"05:00",l:"Egypt \u2013 Iran",g:"G",tv:"TV2",by:"Seattle",n:false,f:"gruppe",h:"Egypt",b:"Iran",eh:"Egypt",eb:"Iran"},
+ {d:"L\u00f8r 27. juni",t:"05:00",l:"New Zealand \u2013 Belgia",g:"G",tv:"TV2",by:"Vancouver",n:false,f:"gruppe",h:"New Zealand",b:"Belgia",eh:"New Zealand",eb:"Belgium"},
+ {d:"L\u00f8r 27. juni",t:"23:00",l:"Panama \u2013 England",g:"L",tv:"TV2",by:"New York/NJ",n:false,f:"gruppe",h:"Panama",b:"England",eh:"Panama",eb:"England"},
+ {d:"L\u00f8r 27. juni",t:"23:00",l:"Kroatia \u2013 Ghana",g:"L",tv:"TV2",by:"Philadelphia",n:false,f:"gruppe",h:"Kroatia",b:"Ghana",eh:"Croatia",eb:"Ghana"},
+ {d:"S\u00f8n 28. juni",t:"01:30",l:"Colombia \u2013 Portugal",g:"K",tv:"NRK",by:"Miami",n:false,f:"gruppe",h:"Colombia",b:"Portugal",eh:"Colombia",eb:"Portugal"},
+ {d:"S\u00f8n 28. juni",t:"01:30",l:"DR Kongo \u2013 Usbekistan",g:"K",tv:"NRK",by:"Atlanta",n:false,f:"gruppe",h:"DR Kongo",b:"Usbekistan",eh:"DR Congo",eb:"Uzbekistan"},
+ {d:"S\u00f8n 28. juni",t:"04:00",l:"Algerie \u2013 \u00d8sterrike",g:"J",tv:"NRK",by:"Kansas City",n:false,f:"gruppe",h:"Algerie",b:"\u00d8sterrike",eh:"Algeria",eb:"Austria"},
+ {d:"S\u00f8n 28. juni",t:"04:00",l:"Jordan \u2013 Argentina",g:"J",tv:"NRK",by:"Dallas",n:false,f:"gruppe",h:"Jordan",b:"Argentina",eh:"Jordan",eb:"Argentina"},
+ {d:"S\u00f8n 28. juni",t:"21:00",l:"2. Gr.A \u2013 2. Gr.B",g:"SS",tv:"TBD",by:"Los Angeles",n:false,f:"sluttspill"},
+ {d:"Man 29. juni",t:"19:00",l:"Vinner Gr.C \u2013 2. Gr.F",g:"SS",tv:"TBD",by:"Houston",n:false,f:"sluttspill"},
+ {d:"Man 29. juni",t:"22:30",l:"Vinner Gr.E \u2013 3.plass",g:"SS",tv:"TBD",by:"Boston",n:false,f:"sluttspill"},
+ {d:"Tir 30. juni",t:"03:00",l:"Vinner Gr.F \u2013 2. Gr.C",g:"SS",tv:"TBD",by:"Monterrey",n:false,f:"sluttspill"},
+ {d:"Tir 30. juni",t:"19:00",l:"2. Gr.E \u2013 2. Gr.I",g:"SS",tv:"TBD",by:"Dallas",n:false,f:"sluttspill"},
+ {d:"Tir 30. juni",t:"23:00",l:"Vinner Gr.I \u2013 3.plass",g:"SS",tv:"TBD",by:"New York/NJ",n:false,f:"sluttspill"},
+ {d:"Ons 1. juli",t:"03:00",l:"Vinner Gr.A \u2013 3.plass",g:"SS",tv:"TBD",by:"Mexico City",n:false,f:"sluttspill"},
+ {d:"Ons 1. juli",t:"18:00",l:"Vinner Gr.L \u2013 3.plass",g:"SS",tv:"TBD",by:"Atlanta",n:false,f:"sluttspill"},
+ {d:"Ons 1. juli",t:"22:00",l:"Vinner Gr.G \u2013 3.plass",g:"SS",tv:"TBD",by:"Seattle",n:false,f:"sluttspill"},
+ {d:"Tor 2. juli",t:"02:00",l:"Vinner Gr.D \u2013 3.plass",g:"SS",tv:"TBD",by:"San Francisco",n:false,f:"sluttspill"},
+ {d:"Tor 2. juli",t:"21:00",l:"Vinner Gr.H \u2013 2. Gr.J",g:"SS",tv:"TBD",by:"Los Angeles",n:false,f:"sluttspill"},
+ {d:"Fre 3. juli",t:"01:00",l:"2. Gr.K \u2013 2. Gr.L",g:"SS",tv:"TBD",by:"Toronto",n:false,f:"sluttspill"},
+ {d:"Fre 3. juli",t:"05:00",l:"Vinner Gr.B \u2013 3.plass",g:"SS",tv:"TBD",by:"Vancouver",n:false,f:"sluttspill"},
+ {d:"Fre 3. juli",t:"20:00",l:"2. Gr.D \u2013 2. Gr.G",g:"SS",tv:"TBD",by:"San Francisco",n:false,f:"sluttspill"},
+ {d:"L\u00f8r 4. juli",t:"00:00",l:"Vinner Gr.J \u2013 2. Gr.H",g:"SS",tv:"TBD",by:"Miami",n:false,f:"sluttspill"},
+ {d:"L\u00f8r 4. juli",t:"03:30",l:"Vinner Gr.K \u2013 3.plass",g:"SS",tv:"TBD",by:"Kansas City",n:false,f:"sluttspill"},
+ {d:"L\u00f8r 4. juli",t:"19:00",l:"8-delsfinale 1",g:"SS",tv:"NRK",by:"Houston",n:false,f:"sluttspill"},
+ {d:"L\u00f8r 4. juli",t:"23:00",l:"8-delsfinale 2",g:"SS",tv:"NRK",by:"Philadelphia",n:false,f:"sluttspill"},
+ {d:"S\u00f8n 5. juli",t:"22:00",l:"8-delsfinale 3",g:"SS",tv:"NRK",by:"New York/NJ",n:false,f:"sluttspill"},
+ {d:"Man 6. juli",t:"02:00",l:"8-delsfinale 4",g:"SS",tv:"NRK",by:"Mexico City",n:false,f:"sluttspill"},
+ {d:"Man 6. juli",t:"21:00",l:"8-delsfinale 5",g:"SS",tv:"NRK",by:"Dallas",n:false,f:"sluttspill"},
+ {d:"Tir 7. juli",t:"02:00",l:"8-delsfinale 6",g:"SS",tv:"NRK",by:"Seattle",n:false,f:"sluttspill"},
+ {d:"Tir 7. juli",t:"18:00",l:"8-delsfinale 7",g:"SS",tv:"NRK",by:"Atlanta",n:false,f:"sluttspill"},
+ {d:"Tir 7. juli",t:"22:00",l:"8-delsfinale 8",g:"SS",tv:"NRK",by:"Vancouver",n:false,f:"sluttspill"},
+ {d:"Tor 9. juli",t:"22:00",l:"Kvartfinale 1",g:"SS",tv:"TV2",by:"Boston",n:false,f:"sluttspill"},
+ {d:"Fre 10. juli",t:"21:00",l:"Kvartfinale 2",g:"SS",tv:"TV2",by:"Los Angeles",n:false,f:"sluttspill"},
+ {d:"L\u00f8r 11. juli",t:"23:00",l:"Kvartfinale 3",g:"SS",tv:"TV2",by:"Miami",n:false,f:"sluttspill"},
+ {d:"S\u00f8n 12. juli",t:"03:00",l:"Kvartfinale 4",g:"SS",tv:"TV2",by:"Kansas City",n:false,f:"sluttspill"},
+ {d:"Tir 14. juli",t:"21:00",l:"Semifinale 1",g:"SS",tv:"TV2",by:"Dallas",n:false,f:"sluttspill"},
+ {d:"Ons 15. juli",t:"21:00",l:"Semifinale 2",g:"SS",tv:"TV2",by:"Atlanta",n:false,f:"sluttspill"},
+ {d:"L\u00f8r 18. juli",t:"23:00",l:"Bronsefinale",g:"SS",tv:"NRK",by:"Miami",n:false,f:"sluttspill"},
+ {d:"S\u00f8n 19. juli",t:"21:00",l:"\ud83c\udfc6 FINALE",g:"SS",tv:"NRK",by:"New York/NJ",n:false,f:"sluttspill"}
+];
+
+var GR = {
+ A:["Mexico","S\u00f8r-Korea","Tsjekkia","S\u00f8r-Afrika"],
+ B:["Canada","Qatar","Sveits","Bosnia-H."],
+ C:["Brasil","Marokko","Skottland","Haiti"],
+ D:["USA","Paraguay","Australia","Tyrkia"],
+ E:["Tyskland","Nederland","Elfenbenskysten","Ecuador"],
+ F:["Sverige","Tunisia","Cura\u00e7ao","Japan"],
+ G:["Belgia","Iran","Egypt","New Zealand"],
+ H:["Spania","Saudi-Arabia","Uruguay","Kapp Verde"],
+ I:["Frankrike","Senegal","Norge","Irak"],
+ J:["Argentina","Algerie","\u00d8sterrike","Jordan"],
+ K:["Portugal","DR Kongo","Usbekistan","Colombia"],
+ L:["England","Kroatia","Ghana","Panama"]
+};
+
+var EN = {
+ "Mexico":"Mexico","South Korea":"S\u00f8r-Korea","Czech Republic":"Tsjekkia","Czechia":"Tsjekkia",
+ "South Africa":"S\u00f8r-Afrika","Canada":"Canada","Bosnia and Herzegovina":"Bosnia-H.",
+ "Qatar":"Qatar","Switzerland":"Sveits","Brazil":"Brasil","Morocco":"Marokko","Scotland":"Skottland",
+ "Haiti":"Haiti","USA":"USA","Paraguay":"Paraguay","Australia":"Australia","Turkey":"Tyrkia",
+ "Germany":"Tyskland","Netherlands":"Nederland","Ivory Coast":"Elfenbenskysten","Ecuador":"Ecuador",
+ "Sweden":"Sverige","Tunisia":"Tunisia","Spain":"Spania","Cape Verde":"Kapp Verde","Belgium":"Belgia",
+ "Egypt":"Egypt","Saudi Arabia":"Saudi-Arabia","Uruguay":"Uruguay","New Zealand":"New Zealand",
+ "Iran":"Iran","France":"Frankrike","Senegal":"Senegal","Norway":"Norge","Iraq":"Irak",
+ "Argentina":"Argentina","Algeria":"Algerie","Austria":"\u00d8sterrike","Jordan":"Jordan",
+ "Portugal":"Portugal","DR Congo":"DR Kongo","Uzbekistan":"Usbekistan","Colombia":"Colombia",
+ "England":"England","Croatia":"Kroatia","Ghana":"Ghana","Panama":"Panama",
+ "Cura\u00e7ao":"Cura\u00e7ao","Japan":"Japan"
+};
+
+// State
+var autoRes = {}, manRes = {}, ssManRes = {}, kampOdds = {}, grOdds = {}, liveScorers = {};
+
+// Storage helpers
+
+function rk(g, h, b) { return g + "|" + h + "|" + b; }
+
+function lagrM(g, h, b, sh, sb) {
+ manRes[rk(g,h,b)] = {sh:sh, sb:sb};
+ try { localStorage.setItem("vm26_" + rk(g,h,b), JSON.stringify({sh:sh,sb:sb})); } catch(e) {}
+}
+
+function slettM(g, h, b) {
+ delete manRes[rk(g,h,b)];
+ try { localStorage.removeItem("vm26_" + rk(g,h,b)); } catch(e) {}
+}
+
+function hentR(g, h, b) {
+ var k = rk(g,h,b);
+ if (manRes[k]) return {sh:manRes[k].sh, sb:manRes[k].sb, kilde:"manuell"};
+ if (autoRes[k]) return {sh:autoRes[k].sh, sb:autoRes[k].sb, live:autoRes[k].live, min:autoRes[k].min, kilde:"auto"};
+ return null;
+}
+
+function lastM() {
+ try {
+  for (var i = 0; i < localStorage.length; i++) {
+   var key = localStorage.key(i);
+   if (key && key.startsWith("vm26_") && !key.startsWith("vm26_ss_") && !key.startsWith("vm26_vv_") && !key.startsWith("vm26_gr_")) {
+    manRes[key.slice(5)] = JSON.parse(localStorage.getItem(key));
+   }
+  }
+ } catch(e) {}
+}
+
+function ssLagrM(id, sh, sb) {
+ ssManRes["ss|"+id] = {sh:sh, sb:sb};
+ try { localStorage.setItem("vm26_ss_"+id, JSON.stringify({sh:sh,sb:sb})); } catch(e) {}
+}
+
+function ssSlettM(id) {
+ delete ssManRes["ss|"+id];
+ try { localStorage.removeItem("vm26_ss_"+id); } catch(e) {}
+}
+
+function ssHentR(id) {
+ var k = "ss|"+id;
+ if (ssManRes[k]) return {sh:ssManRes[k].sh, sb:ssManRes[k].sb};
+ return null;
+}
+
+function ssLastM() {
+ try {
+  for (var i = 0; i < localStorage.length; i++) {
+   var key = localStorage.key(i);
+   if (key && key.startsWith("vm26_ss_")) {
+    ssManRes["ss|"+key.slice(8)] = JSON.parse(localStorage.getItem(key));
+   }
+  }
+ } catch(e) {}
+}
+
+function setSS(s, t) {
+ var dot = document.getElementById("sdot"), txt = document.getElementById("stekst");
+ dot.className = "sdot";
+ if (s === "ok") { dot.classList.add("ok"); txt.textContent = "Oppdatert kl." + t; }
+ else if (s === "tom") { dot.classList.add("ok"); txt.textContent = "Synkronisert kl." + t + " \u2014 ingen kamper spilt"; }
+ else { dot.classList.add("err"); txt.textContent = "ESPN utilgjengelig"; }
+}
+
+async function hentESPN() {
+ var idag = new Date();
+ var datoer = [];
+ for (var n = -1; n <= 1; n++) {
+  var d = new Date(idag.getTime() + n * 86400000);
+  var s = d.toISOString().slice(0,10).replace(/-/g,"");
+  if (s >= "20260611" && s <= "20260719") datoer.push(s);
+ }
+ datoer = [...new Set(datoer)];
+ var f = 0;
+
+ for (var di = 0; di < datoer.length; di++) {
+  var url = "https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/scoreboard?dates=" + datoer[di] + "&limit=20";
+  var data = null;
+  try {
+   var resp = await fetch(url, {mode:"cors"});
+   if (resp.ok) data = await resp.json();
+  } catch(e1) {
+   try {
+    var resp2 = await fetch(url);
+    if (resp2.ok) data = await resp2.json();
+   } catch(e2) {
+    console.log("[ESPN] Fetch feil for", datoer[di], e2.message);
+   }
+  }
+
+  if (!data || !data.events) continue;
+  console.log("[ESPN]", datoer[di], "→", data.events.length, "kamper");
+
+  for (var i = 0; i < data.events.length; i++) {
+   var ev = data.events[i];
+   var comp = ev.competitions && ev.competitions[0];
+   if (!comp) continue;
+   var teams = comp.competitors || [];
+   if (teams.length < 2) continue;
+
+   // Finn hjemme/borte
+   var hj = teams.find(function(t){return t.homeAway==="home";}) || teams[0];
+   var bj = teams.find(function(t){return t.homeAway==="away";}) || teams[1];
+   var n1 = (hj.team && hj.team.displayName||"").toLowerCase();
+   var n2 = (bj.team && bj.team.displayName||"").toLowerCase();
+
+   // Match mot K-array
+   var kamp = null;
+   for (var ki = 0; ki < K.length; ki++) {
+    if (!K[ki].eh || !K[ki].eb) continue;
+    var ke1 = K[ki].eh.toLowerCase(), ke2 = K[ki].eb.toLowerCase();
+    if ((ke1===n1&&ke2===n2)||(ke1===n2&&ke2===n1)) { kamp=K[ki]; break; }
+   }
+   if (!kamp) continue;
+
+   // Status
+   var stype = comp.status && comp.status.type && comp.status.type.name || "";
+   var live = stype==="STATUS_IN_PROGRESS";
+   var ferdig = stype==="STATUS_FINAL";
+   if (!live && !ferdig) continue;
+
+   // Score
+   var rev = kamp.eh.toLowerCase()===n2;
+   var sh = parseInt(hj.score||"0"), sb = parseInt(bj.score||"0");
+   if (rev) { var tmp=sh; sh=sb; sb=tmp; }
+   var min = comp.status && comp.status.displayClock || "";
+
+   autoRes[rk(kamp.g,kamp.h,kamp.b)] = {sh:sh, sb:sb, live:live, min:min};
+   console.log("[ESPN] Lagrer:", kamp.h, sh, "-", sb, kamp.b, live?"LIVE":"FERDIG", min);
+
+   // Hendelser
+   var sc = [];
+   if (comp.details) {
+    for (var j=0; j<comp.details.length; j++) {
+     var det=comp.details[j], tid=det.type&&det.type.id;
+     var detTeam = det.team&&(det.team.displayName||det.team.name)||"";
+     var detSpiller = det.athletesInvolved&&det.athletesInvolved[0]&&det.athletesInvolved[0].displayName||"";
+     var detMin = det.clock&&det.clock.displayValue||"";
+     console.log("[ESPN] Hendelse: type="+tid+" spiller="+detSpiller+" lag="+detTeam+" min="+detMin);
+     if (!["57","58","93","94"].includes(tid)) continue;
+     var mappetLag = EN[detTeam]||detTeam;
+     sc.push({
+      scorer: detSpiller,
+      team: mappetLag,
+      min: detMin,
+      type: tid==="58"?"eget":tid==="93"?"gult":tid==="94"?"rodt":"mal"
+     });
+    }
+   }
+   liveScorers[rk(kamp.g,kamp.h,kamp.b)] = sc;
+   f++;
+  }
+ }
+
+ var tstr = new Date().toLocaleTimeString("no-NO",{hour:"2-digit",minute:"2-digit"});
+ setSS(f>0?"ok":"tom", tstr);
+ renderP();
+ if (aktG) renderG();
+ if (aktivFane==="sluttspill") renderSS();
+ clearTimeout(espnT);
+ espnT = setTimeout(hentESPN, 60000);
+}
+
+function escHtml(s) {
+ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function nn(t) {
+ return t.replace(/\bNorge\b/g, '<span class="nnavn">\ud83c\uddf3\ud83c\uddf4 Norge</span>');
+}
+
+function tvClass(tv) { return tv === "NRK" ? "tvnrk" : tv === "TV2" ? "tvtv2" : "tvtbd"; }
+
+function tvLabel(tv) { return tv === "TV2" ? "TV 2" : tv; }
+
+function renderKampDetail(ki) {
+ var k = K[ki], r = null;
+ if (k.f === "gruppe" && k.h) r = hentR(k.g, k.h, k.b);
+ var html = '';
+ if (r) {
+  var isLive = r.live;
+  var nh = k.h === "Norge", na = k.b === "Norge";
+  html += '<div class="detail-score">';
+  html += '<div class="detail-team home' + (nh ? " norget" : "") + '">' + (nh ? "\ud83c\uddf3\ud83c\uddf4 " : "") + escHtml(k.h) + '</div>';
+  html += '<div><div class="detail-scorebox' + (isLive ? " live" : "") + '">' + r.sh + "\u2013" + r.sb + '</div>';
+  if (isLive) html += '<span class="live-badge">' + escHtml(r.min || "LIVE") + '</span>';
+  html += '</div>';
+  html += '<div class="detail-team away' + (na ? " norget" : "") + '">' + (na ? "\ud83c\uddf3\ud83c\uddf4 " : "") + escHtml(k.b) + '</div>';
+  html += '</div>';
+  var scorers = liveScorers[rk(k.g, k.h, k.b)] || [];
+  if (scorers.length) {
+   var hSc = [], aSc = [];
+   for (var si = 0; si < scorers.length; si++) {
+    if (scorers[si].team === k.h) hSc.push(scorers[si]); else aSc.push(scorers[si]);
+   }
+   var maxLen = Math.max(hSc.length, aSc.length);
+   if (maxLen > 0) {
+    html += '<div class="scorers"><div class="sc-home">';
+    for (var si = 0; si < hSc.length; si++) {
+     var ikon2 = hSc[si].type==="gult"?"🟨":hSc[si].type==="rodt"?"🟥":hSc[si].type==="eget"?"⚽(e)":"⚽";
+     var navn2 = hSc[si].scorer ? hSc[si].scorer.split(" ").pop() : "";
+     html += ikon2 + ' ' + escHtml(navn2) + (hSc[si].min ? " " + hSc[si].min + "'" : "") + '<br>';
+    }
+    html += '</div><div class="sc-mid"></div><div class="sc-away">';
+    for (var si = 0; si < aSc.length; si++) {
+     var ikon2 = aSc[si].type==="gult"?"🟨":aSc[si].type==="rodt"?"🟥":aSc[si].type==="eget"?"⚽(e)":"⚽";
+     var navn2 = aSc[si].scorer ? aSc[si].scorer.split(" ").pop() : "";
+     html += ikon2 + ' ' + escHtml(navn2) + (aSc[si].min ? " " + aSc[si].min + "'" : "") + '<br>';
+    }
+    html += '</div></div>';
+   }
+  }
+ } else {
+  html += '<div class="detail-info">' + escHtml(k.d) + ' \u00b7 ' + escHtml(k.t) + ' \u00b7 ' + escHtml(k.by) + '</div>';
+ }
+ if (k.h) html += "";
+ return html;
+}
+
+function renderP() {
+ var q = (document.getElementById("sok").value || "").toLowerCase();
+ var res = [], i, k, ki, fh, fb, hn, bn, r, sp, grLbl, isF, lagTekst, wrapClass, sc;
+ for (i = 0; i < K.length; i++) {
+  k = K[i];
+  if (q && !(k.l + " " + k.g + " " + k.by + " " + k.d).toLowerCase().includes(q)) continue;
+  if (filAktiv === "nrk" && k.tv !== "NRK") continue;
+  if (filAktiv === "tv2" && k.tv !== "TV2") continue;
+  if (filAktiv === "norge" && !k.n) continue;
+  if (filAktiv === "gruppe" && k.f !== "gruppe") continue;
+  if (filAktiv === "sluttspill" && k.f !== "sluttspill") continue;
+  res.push(i);
+ }
+ document.getElementById("vcnt").textContent = res.length;
+ if (!res.length) {
+  document.getElementById("klist").innerHTML = '<p style="text-align:center;color:var(--muted);padding:2rem">Ingen kamper funnet</p>';
+  return;
+ }
+ var byD = {}, d, dag, html = "";
+ for (i = 0; i < res.length; i++) {
+  k = K[res[i]];
+  if (!byD[k.d]) byD[k.d] = [];
+  byD[k.d].push(res[i]);
+ }
+ for (d in byD) {
+  html += '<div class="day-block"><div class="day-heading">' + escHtml(d) + '</div>';
+  dag = byD[d];
+  for (i = 0; i < dag.length; i++) {
+   ki = dag[i];
+   k = K[ki];
+   isF = k.f === "sluttspill" && k.l.includes("FINALE") && !k.l.includes("Bronse");
+   grLbl = k.f === "gruppe" ? "Gr. " + k.g : "";
+   sp = ""; r = null;
+   if (k.f === "gruppe" && k.h) {
+    r = hentR(k.g, k.h, k.b);
+    if (r) {
+     sc = r.live ? "sbadge slive" : k.n ? "sbadge snorge" : "sbadge";
+     sp = '<span class="' + sc + '">' + r.sh + "\u2013" + r.sb + '</span>';
+     if (r.live) sp += '<span class="lmin">' + escHtml(r.min || "LIVE") + '</span>';
+    }
+   }
+   lagTekst = "";
+   if (!k.h || !k.b) {
+    lagTekst = k.n ? nn(k.l) : escHtml(k.l);
+   } else {
+    fh = FLAGS[k.h] || "";
+    fb = FLAGS[k.b] || "";
+    hn = k.h === "Norge" ? '<span class="nnavn">\ud83c\uddf3\ud83c\uddf4 Norge</span>' : (fh ? fh + " " + escHtml(k.h) : escHtml(k.h));
+    bn = k.b === "Norge" ? '<span class="nnavn">\ud83c\uddf3\ud83c\uddf4 Norge</span>' : (fb ? fb + " " + escHtml(k.b) : escHtml(k.b));
+    lagTekst = hn + " \u2013 " + bn;
+   }
+   wrapClass = "match-wrap" + (isF ? " fin" : "");
+   var nmStyle = k.n ? ' style="background:#fef08a;border:1px solid #eab308;border-left:3px solid #ca8a04;border-radius:8px;"' : '';
+   html += '<div class="' + wrapClass + '" data-ki="' + ki + '">';
+   html += '<div class="match-row' + (r&&r.live?' row-live':'') + '"' + nmStyle + '>';
+   html += '<span class="tid' + (r&&r.live?' tid-live':'') + '"' + (k.n?' style="color:#b45309"':'') + '>' + escHtml(k.t) + '</span>';
+   if (grLbl) html += '<span class="gbadge">' + escHtml(grLbl) + '</span>';
+   if (k.h && k.b) {
+    var fh2=FLAGS[k.h]||'', fb2=FLAGS[k.b]||'';
+    var hn2=k.h==='Norge'?'<span class="nnavn">'+FLAGS.Norge+' Norge</span>':(fh2?fh2+' '+escHtml(k.h):escHtml(k.h));
+    var bn2=k.b==='Norge'?'<span class="nnavn">'+FLAGS.Norge+' Norge</span>':(fb2?fb2+' '+escHtml(k.b):escHtml(k.b));
+    html += '<span class="lagn lagn-h">' + hn2 + '</span>';
+    if (r&&r.live) html += '<span class="res-live">' + r.sh + '–' + r.sb + ' <span class="res-min">' + escHtml(r.min||'') + "'</span></span>";
+    else if (r) html += '<span class="res-ferdig">' + r.sh + '–' + r.sb + '</span>';
+    else html += '<span class="res-tom">-</span>';
+    html += '<span class="lagn lagn-b">' + bn2 + '</span>';
+   } else {
+    html += '<span class="lagn">' + lagTekst + '</span>';
+   }
+   html += '<span class="byn">' + escHtml(k.by) + '</span>';
+   html += '<span class="tv-badge ' + tvClass(k.tv) + '">' + escHtml(tvLabel(k.tv)) + '</span>';
+   if (k.f === 'gruppe') html += '<span class="chevron">▾</span>';
+   html += '</div>';
+   if (k.f === 'gruppe') html += '<div class="match-detail">' + renderKampDetail(ki) + '</div>';
+   html += '</div>';
+  }
+  html += '</div>';
+ }
+ document.getElementById("klist").innerHTML = html;
+}
+
+function oppdaterAlt() {
+ var btn = document.getElementById("syncbtn");
+ btn.textContent = "\u23f3 Henter..."; btn.disabled = true;
+ Promise.all([hentESPN(), ]).finally(function() {
+  btn.textContent = "\u21bb Oppdater"; btn.disabled = false;
+ });
+}
+
+function byggGV() {
+ var grp = Object.keys(GR), html = ""; if(!aktG&&grp.length) aktG=grp[0];
+ for (var i = 0; i < grp.length; i++) {
+  var g = grp[i];
+  html += '<button class="gbtn' + (g === aktG ? " active" : "") + '">' + escHtml(g) + '</button>';
+ }
+ document.getElementById("gvelger").innerHTML = html;
+}
+
+function beregnT(g) {
+ var lag = {}, lagene = GR[g]||[];
+ for (var i = 0; i < lagene.length; i++)
+  lag[lagene[i]] = {n:lagene[i], k:0, v:0, u:0, t:0, mf:0, mm:0, pkt:0};
+ for (var i = 0; i < K.length; i++) {
+  var k = K[i];
+  if (k.g !== g || k.f !== "gruppe") continue;
+  var r = hentR(k.g, k.h, k.b);
+  if (!r) continue;
+  var h = lag[k.h], b = lag[k.b];
+  if (!h || !b) continue;
+  h.k++; b.k++; h.mf += r.sh; h.mm += r.sb; b.mf += r.sb; b.mm += r.sh;
+  if (r.sh > r.sb) { h.v++; h.pkt += 3; b.t++; }
+  else if (r.sh < r.sb) { b.v++; b.pkt += 3; h.t++; }
+  else { h.u++; h.pkt++; b.u++; b.pkt++; }
+ }
+ var arr = [];
+ for (var n in lag) arr.push(lag[n]);
+ arr.sort(function(a, b) { return b.pkt - a.pkt || (b.mf-b.mm) - (a.mf-a.mm) || b.mf - a.mf; });
+ return arr;
+}
+
+function renderG() {
+ if (!aktG){var ks=Object.keys(GR);if(ks.length)aktG=ks[0];else return;}
+ var g = aktG, kamper = [], tabell = beregnT(g), html = "";
+ var row, erN, qualStatus, i, k, ki, r, uid, o, nh, na, isLive;
+ for (var i = 0; i < K.length; i++) if (K[i].g === g && K[i].f === "gruppe") kamper.push({k:K[i], ki:i});
+ html = '<div class="ginnhold">' ;
+ html += '<div><div class="rhdr">Tabell \u2014 Gruppe ' + escHtml(g) + '</div><div class="tabell-wrap"><div class="thead"><div>#</div><div class="thn">Lag</div><div>K</div><div>V</div><div>U</div><div>T</div><div>M\u00e5l</div><div>P</div></div>';
+ for (var i = 0; i < tabell.length; i++) {
+  var row = tabell[i], erN = row.n === "Norge";
+  qualStatus = (i < 2) ? "videre" : (i === 2 && erVidere(row.n, g) === "treer" ? "videre treer" : "");
+  html += '<div class="trad' + (qualStatus ? " " + qualStatus : "") + (erN ? " nrad" : "") + '">' + '<div class="tpos">' + (i+1) + '</div><div class="tnavn' + (erN ? " nn" : "") + '">' + (FLAGS[row.n] ? FLAGS[row.n] + " " : "") + escHtml(row.n) + '</div><div class="tnum">' + row.k + '</div><div class="tnum">' + row.v + '</div><div class="tnum">' + row.u + '</div><div class="tnum">' + row.t + '</div><div class="tnum" style="font-size:11px">' + row.mf + ":" + row.mm + '</div><div class="tpkt">' + row.pkt + '</div></div>';
+ }
+ html += '</div><div class="videre-note"><span class="vdot"></span> Videre (topp 2) &nbsp; <span class="vdot" style="background:var(--nrk)"></span> Videre (beste 3er)</div></div>';
+ html += '<div><div class="rhdr">Kamper \u2014 Gruppe ' + escHtml(g) + '</div>';
+ for (var i = 0; i < kamper.length; i++) {
+  var k = kamper[i].k, ki = kamper[i].ki;
+  var r = hentR(k.g, k.h, k.b), uid = k.g + "_" + k.h + "_" + k.b;
+  var isLive = r && r.live;
+  var nh = k.h === "Norge", na = k.b === "Norge";
+  html += '<div class="rkamp' + (r ? " spilt" : "") + (k.n ? " nkamp" : "") + '">';
+  html += '<div class="rtop"><span class="rdato">' + escHtml(k.d) + ' \u00b7 ' + escHtml(k.t) + '</span>';
+  if (r && r.kilde === "auto") html += '<span class="rkilde kauto">ESPN</span>';
+  if (r && r.kilde === "manuell") html += '<span class="rkilde kmanuell">manuell</span>';
+  html += '<span class="tv-badge ' + tvClass(k.tv) + ' rtv">' + escHtml(tvLabel(k.tv)) + '</span></div>';
+  html += '<div class="rlagrow">';
+  html += '<div class="rh' + (nh ? " rnlag" : "") + '">' + (nh ? "\ud83c\uddf3\ud83c\uddf4 " : "") + escHtml(k.h) + '</div><div>';
+  if (r) {
+   html += '<div class="rscore">' + r.sh + "\u2013" + r.sb + (isLive ? '<span class="livebadge">' + escHtml(r.min||"LIVE") + '</span>' : '') + '</div>';
+   if (r.kilde === "auto") {
+    html += '<button class="slettbtn" data-korr=\'' + JSON.stringify({g:k.g,h:k.h,b:k.b,sh:r.sh,sb:r.sb}) + '\'>Korriger</button>';
+   } else {
+    html += '<button class="slettbtn" data-slett="' + escHtml(uid) + '">Fjern</button>';
+   }
+  } else {
+   html += '<div class="sinps"><input class="sinp" type="number" min="0" max="99" id="' + escHtml(uid) + '_h" placeholder="\u2013"><span style="color:var(--muted);">\u2013</span><input class="sinp" type="number" min="0" max="99" id="' + escHtml(uid) + '_b" placeholder="\u2013"></div>';
+   html += '<button class="lagrebtn" data-lagr="' + escHtml(uid) + '">Lagre</button>';
+  }
+  html += '</div><div class="ra' + (na ? " rnlag" : "") + '">' + (na ? "\ud83c\uddf3\ud83c\uddf4 " : "") + escHtml(k.b) + '</div></div>';
+  html += '</div>';
+ }
+ html += '</div></div>';
+ document.getElementById("ginnhold").innerHTML = html;
+}
+
+function ssVinner(uid) {
+ var r = ssHentR(uid);
+ if (!r) return null;
+ return r; // {sh, sb} - we need team names too, stored in ssTeams
+}
+
+function resolveSSlag(name, kval) {
+ if (!name) return null;
+ // Already a real team (no keywords)
+ if (!name.includes("Vinner") && !name.includes("Gr.") && !name.includes("plass") && !name.includes("delsfinale") && !name.includes("Kvart") && !name.includes("Semi")) return name;
+ // Group winner/runner-up
+ var m = name.match(/Vinner Gr\.([A-L])/);
+ if (m) return kval["V"+m[1]] || null;
+ m = name.match(/2\. Gr\.([A-L])/);
+ if (m) return kval["2"+m[1]] || null;
+ // 3rd place - can't resolve without Annex C
+ return null;
+}
+
+function gruppeFinalePlasser(g) {
+ var tabell = beregnT(g);
+ return {
+  vinner: tabell[0] ? tabell[0].n : null,
+  toer:   tabell[1] ? tabell[1].n : null,
+  tre:    tabell[2] ? tabell[2].n : null,
+  fire:   tabell[3] ? tabell[3].n : null
+ };
+}
+
+function alleBesteTreer() {
+ var grp = ["A","B","C","D","E","F","G","H","I","J","K","L"];
+ var treere = [];
+ for (var gi = 0; gi < grp.length; gi++) {
+  var g = grp[gi];
+  // Include all groups with at least 1 result (live standings)
+  var tab = beregnT(g);
+  if (tab.length >= 3) {
+   var t = tab[2]; // current 3rd place
+   if (t.k > 0) { // only if they have played at least 1 match
+    treere.push({lag:t.n, g:g, pkt:t.pkt, mf:t.mf, mm:t.mm, md:t.mf-t.mm});
+   }
+  }
+ }
+ // Sort: points desc, then GD desc, then GF desc
+ treere.sort(function(a,b){
+  if (b.pkt !== a.pkt) return b.pkt - a.pkt;
+  if (b.md  !== a.md)  return b.md  - a.md;
+  return b.mf - a.mf;
+ });
+ return treere.slice(0, 8); // best 8
+}
+
+function erVidere(lag, g) {
+ var tab = beregnT(g);
+ // Top 2 qualify (live - based on current standings)
+ if (tab.length >= 1 && tab[0].n === lag) return "topp2";
+ if (tab.length >= 2 && tab[1].n === lag) return "topp2";
+ // Check if currently in best 8 third-place (live comparison)
+ if (tab.length >= 3 && tab[2].n === lag) {
+  var best8 = alleBesteTreer();
+  for (var i = 0; i < best8.length; i++) {
+   if (best8[i].lag === lag && best8[i].g === g) return "treer";
+  }
+ }
+ return null;
+}
+
+function gruppeKlar(g) {
+ var kamper = K.filter(function(k){ return k.g === g && k.f === "gruppe"; });
+ for (var i = 0; i < kamper.length; i++) {
+  if (!hentR(kamper[i].g, kamper[i].h, kamper[i].b)) return false;
+ }
+ return true;
+}
+
+function byggKvalifisert() {
+ var grp = ["A","B","C","D","E","F","G","H","I","J","K","L"];
+ var kval = {};
+ for (var i = 0; i < grp.length; i++) {
+  var g = grp[i];
+  if (gruppeKlar(g)) {
+   var p = gruppeFinalePlasser(g);
+   kval["V"+g] = p.vinner;  // Vinner av gruppe G
+   kval["2"+g] = p.toer;    // 2. plass gruppe G
+  }
+ }
+ return kval;
+}
+
+function resolveSS(l, kval) {
+ // Patterns: "2. Gr.A", "Vinner Gr.A", "3.plass"
+ var result = l;
+ // Replace "Vinner Gr.X"
+ result = result.replace(/Vinner Gr\.([A-L])/g, function(m, g) {
+  return kval["V"+g] || m;
+ });
+ // Replace "2. Gr.X"
+ result = result.replace(/2\. Gr\.([A-L])/g, function(m, g) {
+  return kval["2"+g] || m;
+ });
+ return result;
+}
+
+function getSSTeams(k, kval) {
+ if (!k.l) return {h: null, b: null};
+ var lbl = k.l;
+ // k.l stores the dash as escaped \u2013 (7 chars) or actual en-dash (1 char)
+ var sep = lbl.indexOf(" – ");
+ if (sep < 0) return {h: null, b: null};
+ var rawH = lbl.slice(0, sep).trim();
+ var rawB = lbl.slice(sep + 3).trim();
+ var h = resolveSS(rawH, kval);
+ var b = resolveSS(rawB, kval);
+ // Return whatever is resolved - partial is fine
+ var hOk = h && !h.includes("Vinner") && !h.includes("Gr.") && !h.includes("plass");
+ var bOk = b && !b.includes("Vinner") && !b.includes("Gr.") && !b.includes("plass");
+ if (!hOk && !bOk) return {h: null, b: null};
+ return {h: hOk ? h : null, b: bOk ? b : null, partial: !(hOk && bOk)};
+}
+
+function renderSS() {
+ var kval = byggKvalifisert();
+ var ssKamper = [], html = "";
+ for (var i=0;i<K.length;i++) if(K[i].f==="sluttspill") ssKamper.push(K[i]);
+ var runder = [
+  {navn:"16-delsfinaler", test:function(k){return k.l&&!k.l.includes("8-dels")&&!k.l.includes("Kvart")&&!k.l.includes("Semi")&&!k.l.includes("Finale")&&!k.l.includes("Bronse");}},
+  {navn:"8-delsfinaler",  test:function(k){return k.l&&k.l.includes("8-dels");}},
+  {navn:"Kvartfinaler",   test:function(k){return k.l&&k.l.includes("Kvart");}},
+  {navn:"Semifinaler",    test:function(k){return k.l&&k.l.includes("Semi");}},
+  {navn:"Bronsefinale",   test:function(k){return k.l&&k.l.includes("Bronse");}},
+  {navn:"Finale &#55356;&#57286;", test:function(k){return k.l&&k.l.trim()==="FINALE";}}
+ ];
+ for (var ri=0;ri<runder.length;ri++) {
+  var runde=runder[ri], rKamper=ssKamper.filter(runde.test);
+  if (!rKamper.length) continue;
+  html += "<div class='ss-runde'><div class='rhdr'>"+escHtml(runde.navn)+"</div><div class='ss-grid'>";
+  for (var ki=0;ki<rKamper.length;ki++) {
+   var k=rKamper[ki], teams=getSSTeams(k,kval), r2=ssHentR(k.l||"");
+   var sh=r2?r2.sh:"", sb=r2?r2.sb:"";
+   var hNavn=teams.h||escHtml(k.l?k.l.split("–")[0].trim():"TBD");
+   var bNavn=teams.b||escHtml(k.l?(k.l.split("–")[1]||"").trim():"TBD");
+   html += "<div class='ss-kamp"+(r2&&r2.live?" live-kamp":"")+"'>";
+   html += "<div class='ss-dato'>"+escHtml(k.d)+" kl."+escHtml(k.t)+" · "+escHtml(k.by)+"</div>";
+   html += "<div class='ss-lag'><span class='ss-lnavn'>"+escHtml(hNavn)+"</span>";
+   if (r2) html += "<span class='ss-score"+(r2.live?" ss-live":"")+"'>"+sh+"–"+sb+"</span>";
+   else html += "<span class='ss-vs'>vs</span>";
+   html += "<span class='ss-lnavn right'>"+escHtml(bNavn)+"</span></div>";
+   if (r2&&r2.live) html += "<div class='ss-status live-badge'>"+escHtml(r2.min||"LIVE")+"'</div>";
+   html += "</div>";
+  }
+  html += "</div></div>";
+ }
+ if (!html) html = "<p style='padding:2rem;color:var(--muted);text-align:center'>Sluttspillet starter 28. juni</p>";
+ document.getElementById("ss-innhold").innerHTML = html;
+}
+
+function visFane(fane, btn) {
+ aktivFane = fane;
+ document.querySelectorAll(".tab").forEach(function(t){t.classList.remove("active");});
+ if (btn) btn.classList.add("active");
+ ["program","grupper","sluttspill"].forEach(function(f){
+  var el=document.getElementById("fane-"+f);
+  if(el) el.style.display=f===fane?"":"none";
+ });
+ if (fane==="grupper") { byggGV(); renderG(); }
+ if (fane==="sluttspill") renderSS();
+}
+
+// Event delegation for kampprogram
+document.addEventListener("click", function(e) {
+ // Toggle match detail
+ var matchRow = e.target.closest(".match-row");
+ if (matchRow) {
+  var wrap = matchRow.closest(".match-wrap");
+  if (wrap && wrap.querySelector(".match-detail")) {
+   wrap.classList.toggle("open");
+   return;
+  }
+ }
+ // Filter buttons
+ var filBtn = e.target.closest("[data-fil]");
+ if (filBtn) {
+  filAktiv = filBtn.getAttribute("data-fil");
+  document.querySelectorAll("[data-fil]").forEach(function(b) { b.classList.remove("active"); });
+  filBtn.classList.add("active");
+  renderP();
+  return;
+ }
+ // Tab buttons
+ var tabBtn = e.target.closest("[data-fane]");
+ if (tabBtn) {
+  visFane(tabBtn.getAttribute("data-fane"), tabBtn);
+  return;
+ }
+ // Gruppe buttons
+ var gbtn = e.target.closest(".gbtn");
+ if (gbtn) {
+  var g = gbtn.textContent.trim();
+  aktG = g;
+  document.querySelectorAll(".gbtn").forEach(function(b) { b.classList.toggle("active", b.textContent.trim() === g); });
+  renderG();
+  return;
+ }
+ // Lagre resultat - gruppe
+ var lagrBtn = e.target.closest("[data-lagr]");
+ if (lagrBtn) {
+  var uid = lagrBtn.getAttribute("data-lagr");
+  var sh = parseInt(document.getElementById(uid + "_h").value);
+  var sb = parseInt(document.getElementById(uid + "_b").value);
+  if (isNaN(sh) || isNaN(sb)) { alert("Fyll inn begge scorene"); return; }
+  var parts = uid.split("_");
+  lagrM(parts[0], parts[1], parts[2], sh, sb);
+  renderG(); renderP();
+  return;
+ }
+ // Slett resultat - gruppe
+ var slettBtn = e.target.closest("[data-slett]");
+ if (slettBtn) {
+  var uid = slettBtn.getAttribute("data-slett");
+  var parts = uid.split("_");
+  slettM(parts[0], parts[1], parts[2]);
+  renderG(); renderP();
+  return;
+ }
+ // Korriger (auto->manuell)
+ var korrBtn = e.target.closest("[data-korr]");
+ if (korrBtn) {
+  var d = JSON.parse(korrBtn.getAttribute("data-korr"));
+  lagrM(d.g, d.h, d.b, d.sh, d.sb);
+  renderG();
+  return;
+ }
+ // SS lagre
+ var ssLagrBtn = e.target.closest("[data-ss-lagr]");
+ if (ssLagrBtn) {
+  var uid = ssLagrBtn.getAttribute("data-ss-lagr");
+  var sh = parseInt(document.getElementById("ssi_" + uid + "_h").value);
+  var sb = parseInt(document.getElementById("ssi_" + uid + "_b").value);
+  if (isNaN(sh) || isNaN(sb)) { alert("Fyll inn begge scorene"); return; }
+  ssLagrM(uid, sh, sb); renderSS();
+  return;
+ }
+ // SS slett
+ var ssSlettBtn = e.target.closest("[data-ss-slett]");
+ if (ssSlettBtn) {
+  ssSlettM(ssSlettBtn.getAttribute("data-ss-slett")); renderSS();
+  return;
+ }
+ // Sync button
+ if (e.target.closest("#syncbtn")) { oppdaterAlt(); }
+ // Search box
+ if (e.target.id === "sok") return;
+});
+
+document.getElementById("sok").addEventListener("input", renderP);
+
+lastM();ssLastM();
+renderP();
+hentESPN();
+</script>
+<button onclick="document.getElementById('hjelp-modal').style.display='flex'" style="position:fixed;bottom:16px;right:16px;z-index:999;background:#1a2a5e;color:#fff;border:none;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3)">?</button>
+
+<div id="hjelp-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;align-items:center;justify-content:center;padding:16px" onclick="if(event.target===this)this.style.display='none'">
+<div style="background:#fff;border-radius:16px;padding:24px;max-width:420px;width:100%;max-height:90vh;overflow-y:auto;font-family:'Barlow',sans-serif;font-size:14px;line-height:1.6;color:#1a1e2a">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+<h2 style="margin:0;font-size:20px;color:#1a2a5e">VM 2026 &mdash; Slik bruker du siden ⚽</h2>
+<button onclick="document.getElementById('hjelp-modal').style.display='none'" style="background:none;border:none;font-size:24px;cursor:pointer;color:#6b7385">&times;</button>
+</div>
+
+<p><strong>Hva er dette?</strong><br>
+En uoffisiell VM-app laget av en nordmann som bekymrer seg litt for mye over Norges gruppe. Den viser alle 104 VM-kamper, live-resultater, tabeller og sluttspillbracket &mdash; helt gratis og uten reklame for vodka eller sportsbetting.</p>
+
+<p><strong>📅 Kampprogram</strong><br>
+Alle kamper i norsk tid (CEST). Klikk p&aring; en kamp for &aring; se m&aring;lscorere og kort. Bruk filterknappene &mdash; <em>NRK</em>, <em>TV 2</em> eller <em>NORGE</em> &mdash; s&aring; slipper du &aring; lete etter Norges kamper midt p&aring; natten.<br>
+🟡 <em>Gul bakgrunn = Norges kamp. Du vet, for sikkerhetsskyld.</em></p>
+
+<p><strong>⚽ Live-resultater</strong><br>
+Siden henter resultater automatisk hvert minutt fra ESPN. Under kamp vises scoren i r&oslash;dt med spilleminutt. N&aring;r det er ferdig blir den gr&oslash;nn. Klikk p&aring; kampen for &aring; se hvem som scoret (og hvem som fikk gult kort for &aring; dykke).</p>
+
+<p><strong>🏆 Grupper &amp; Tabell</strong><br>
+Velg gruppe A&ndash;L. Tabellen oppdateres live.<br>
+🟢 Grønn = videre direkte (topp 2)<br>
+🔵 Blå = videre som beste 3er (8 av 12 grupper)<br>
+Resten: pakk kofferten.</p>
+
+<p><strong>🥊 Sluttspill</strong><br>
+Fra 28. juni. Viser alle kamper fra 16-delsfinaler til finalen 19. juli i New York. Lagene fylles inn etterhvert som de kvalifiserer seg.</p>
+
+<p style="margin-top:16px;padding-top:16px;border-top:1px solid #eee;color:#6b7385;font-size:12px">Laget med ❤️ og altfor lite søvn. Data fra ESPN. Norsk tid = CEST (UTC+2).</p>
+</div>
+</div>
+
+<button onclick="document.getElementById('hjelp-modal').style.display='flex'" style="position:fixed;bottom:16px;right:16px;z-index:999;background:#1a2a5e;color:#fff;border:none;border-radius:50%;width:44px;height:44px;font-size:22px;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.35);line-height:1">?</button>
+
+<div id="hjelp-modal" onclick="if(event.target===this)this.style.display='none'" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;align-items:center;justify-content:center;padding:16px">
+<div style="background:#fff;border-radius:16px;padding:24px;max-width:440px;width:100%;max-height:88vh;overflow-y:auto;font-family:'Barlow',sans-serif;font-size:14px;line-height:1.65;color:#1a1e2a">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+<h2 style="margin:0;font-size:18px;color:#1a2a5e">⚽ Slik bruker du VM 2026-siden</h2>
+<button onclick="document.getElementById('hjelp-modal').style.display='none'" style="background:none;border:none;font-size:26px;cursor:pointer;color:#6b7385;line-height:1">&times;</button>
+</div>
+
+<p><b>📅 Kampprogram</b><br>
+Alle 104 VM-kamper i norsk tid. Filtrer p&aring; <b>NRK</b>, <b>TV 2</b> eller <b>NORGE</b> s&aring; du slipper &aring; scrolle forbi kamper du ikke gidder &aring; se. <span style="background:#fef08a;padding:1px 5px;border-radius:3px">Gul bakgrunn</span> = Norges kamp. Fordi Norge fortjener spesiell behandling.<br><br>
+<b>Trykk p&aring; pilen (&#9662;) til h&oslash;yre p&aring; en kamp</b> for &aring; se hvem som scoret, n&aring;r de scoret, og hvem som fikk gult kort for filming. Vises med &#9917;, &#127olean;&#127;¨ og &#128997;.</p>
+
+<p><b>⚡ Live-resultater</b><br>
+Siden henter automatisk data fra ESPN hvert minutt. Under kamp: r&oslash;d score med minutt. Ferdig kamp: <span style="background:#86efac;padding:1px 5px;border-radius:3px;color:#14532d;font-weight:700">gr&oslash;nn score</span>. Ingen grunn til &aring; refreshe &mdash; siden gj&oslash;r det selv.</p>
+
+<p><b>🏆 Grupper &amp; Tabell</b><br>
+Velg gruppe A&ndash;L &oslash;verst. Tabellen oppdateres live.<br>
+<span style="background:#86efac;padding:1px 5px;border-radius:3px;font-weight:700">Gr&oslash;nn</span> = videre direkte (topp 2 i gruppen)<br>
+<span style="background:#60a5fa;color:#fff;padding:1px 5px;border-radius:3px;font-weight:700">Bl&aring;</span> = videre som beste 3er (8 av 12 grupper)<br>
+Ingen farge = pakk kofferten.</p>
+
+<p><b>🥊 Sluttspill</b><br>
+Alle kamper fra 16-delsfinaler (28. juni) til finalen 19. juli i New York. Lagene fylles inn automatisk.</p>
+
+<p><b>Hvorfor ingen odds?</b><br>
+Hadde det. Funket ikke. Nettleseren nektet &aring; hente data fra andre nettsider av &laquo;sikkerhetsgrunner&raquo; &mdash; les: nettleseren er feig. Sjekk Pinnacle direkte for odds.</p>
+
+<p style="margin-top:14px;padding-top:14px;border-top:1px solid #eee;font-size:11px;color:#6b7385">Data fra ESPN &bull; Norsk tid = CEST (UTC+2) &bull; Laget med &#10084;&#65039; og for lite s&oslash;vn</p>
+</div>
+</div>
+</body>
+</html>
